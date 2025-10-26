@@ -143,21 +143,60 @@ Object.defineProperty(exports, "__esModule", { value: true });
 // Person.change();
 // console.log(Person.CITY);
 //singleton
-class ClassName {
-    static instance = null;
-    static getInstance() {
-        if (ClassName.instance === null) {
-            ClassName.instance = new ClassName();
-        }
-        return ClassName.instance;
-    }
-    ;
-    constructor() {
+// class ClassName{
+//   private static instance : ClassName | null = null;
+//   public static getInstance(): ClassName {
+//     if(ClassName.instance === null){
+//       ClassName.instance =  new ClassName();  
+//     }
+//     return ClassName.instance;
+//   };
+//   private constructor(){
+//   }
+// }
+// const a = ClassName.getInstance();
+// const b = ClassName.getInstance();
+// console.log(a);
+// console.log(b);
+// console.log(a===b);
+//상속
+// class Parent {
+//   constructor(protected _name: string, private _age: number){
+//   };
+//   public print():void {
+//     console.log(`이름은 ${this._name}이고 나이는 ${this._age}`);
+//   };
+//   protected printName(): void {
+//     console.log(this._name, this._age);
+//   }
+// };
+// const p = new Parent('hong',20);
+// p.print();
+//class Child extends Parent {
+// public _name : string = "Hong jr"
+//   public gender : string = "male";
+//   constructor(age: number){
+//     super("Hong jr", age);
+//     this.printName();
+//   }
+// };
+// const c = new Child("Son", 5);
+// console.log(c._name);//override
+// const c = new Child(5);
+// c.gender = "female";
+// console.log(c.gender);
+// c.print();
+//추상 클래스 abstract class
+class AbstractPerson {
+    _name = "hong";
+}
+//new AbstractPerson();//추상클래스는 객체 생성 불가
+class Person extends AbstractPerson {
+    setName(name) {
+        this._name = name;
     }
 }
-const a = ClassName.getInstance();
-const b = ClassName.getInstance();
-console.log(a);
-console.log(b);
-console.log(a === b);
+;
+const p = new Person();
+p.setName("hong");
 //# sourceMappingURL=example.js.map
